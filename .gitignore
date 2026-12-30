@@ -1,0 +1,22 @@
+# Du lieu vuot gioi han GitHub
+Dataset/Combined Data/Combined_dataset.csv
+Dataset/Country-Wise Data/England_dataset.csv
+
+# File nen
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Thong tin bao mat
+.env
+
+# File he thong
+.DS_Store
+Thumbs.db
