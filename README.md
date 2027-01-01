@@ -1,119 +1,132 @@
 # MÔ HÌNH HỌC MÁY CHO PHÂN LOẠI VÀ DỰ ĐOÁN CHẤT LƯỢNG NƯỚC
 
-## 1. Giới thiệu đề tài
+## 1. Thông tin đồ án
 
-Đây là đồ án chuyên ngành Công nghệ thông tin tại Trường Đại học Trà Vinh.
+- Trường: Đại học Trà Vinh.
+- Ngành: Công nghệ thông tin.
+- Sinh viên thực hiện: Phạm Trung Hoàng.
+- Mã số sinh viên: 110123100.
+- Lớp: DA23TTB.
+- Giảng viên hướng dẫn: ThS. Ngô Thanh Huy.
+- Email: hoangphamtrung123tv@gmail.com.
+- Số điện thoại: 0365727882.
 
-Đề tài tập trung nghiên cứu và xây dựng các mô hình học máy để phân loại chất lượng nước và dự đoán chỉ số chất lượng nước (WQI). Kết quả được tích hợp vào ứng dụng có giao diện trực quan, giúp người dùng dễ dàng nhập thông số và xem kết quả dự đoán.
+## 2. Giới thiệu đề tài
 
-## 2. Mục tiêu đề tài
+Đề tài nghiên cứu và xây dựng các mô hình học máy phục vụ phân loại chất lượng nước theo 5 mức và dự đoán chỉ số chất lượng nước WQI dựa trên các thông số quan trắc.
 
-- Khảo sát và phân tích dữ liệu chất lượng nước.
-- Tiền xử lý dữ liệu.
+Nghiên cứu thực hiện so sánh mô hình sử dụng 8 đặc trưng và mô hình rút gọn sử dụng 4 đặc trưng. Các mô hình sau khi huấn luyện được tích hợp vào ứng dụng hỗ trợ phân loại và dự đoán chất lượng nước.
+
+## 3. Mục tiêu nghiên cứu
+
+- Khảo sát, phân tích và tiền xử lý dữ liệu.
 - Xây dựng và đánh giá các mô hình học máy.
 - Phân loại chất lượng nước theo 5 mức.
 - Dự đoán chỉ số chất lượng nước WQI.
-- So sánh mô hình sử dụng 4 và 8 đặc trưng.
-- Xây dựng ứng dụng hỗ trợ dự đoán chất lượng nước.
+- Lựa chọn và giảm số lượng đặc trưng đầu vào.
+- Xây dựng ứng dụng hỗ trợ phân loại và dự đoán.
 
-## 3. Các thông số chất lượng nước
+## 4. Các đặc trưng sử dụng
 
-1. Orthophosphate.
-2. Amoni.
-3. Nhu cầu oxy sinh hóa (BOD).
-4. pH.
-5. Nitơ tổng.
-6. Nhiệt độ.
-7. Oxy hòa tan (DO).
-8. Nitrat.
+| STT | Đặc trưng | Mô hình 4 đặc trưng | Mô hình 8 đặc trưng |
+|---|---|---|---|
+| 1 | Orthophosphate | Có | Có |
+| 2 | Amoni | Có | Có |
+| 3 | BOD | Có | Có |
+| 4 | pH | Có | Có |
+| 5 | Nitơ tổng | Không | Có |
+| 6 | Nhiệt độ | Không | Có |
+| 7 | Oxy hòa tan (DO) | Không | Có |
+| 8 | Nitrat | Không | Có |
 
-## 4. Công nghệ sử dụng
+## 5. Công nghệ sử dụng
 
 - Python.
 - Google Colab.
 - Google Drive.
-- Pandas.
-- NumPy.
-- Matplotlib.
+- Pandas và NumPy.
+- Matplotlib và Seaborn.
 - Scikit-learn.
+- XGBoost và LightGBM.
 - Joblib.
 - Gradio.
+- Visual Studio Code.
 
-## 5. Cấu trúc dự án
+## 6. Cấu trúc dự án
 
 | Thư mục | Nội dung |
 |---|---|
-| Dataset | Bộ dữ liệu chất lượng nước |
-| Models | Các mô hình học máy đã huấn luyện |
-| Notebook | Mã nguồn phân tích và xây dựng mô hình |
-| Results | Kết quả thực nghiệm và đánh giá |
-| UngDung_ChatLuongNuoc | Mã nguồn ứng dụng dự đoán |
+| setup | Hướng dẫn cài đặt và sử dụng |
+| scr/Dataset | Dữ liệu nghiên cứu |
+| scr/Models | Các mô hình đã huấn luyện |
+| scr/Notebook | Mã nguồn phân tích và huấn luyện |
+| scr/Results | Kết quả thực nghiệm |
+| scr/UngDung_ChatLuongNuoc | Mã nguồn ứng dụng |
+| progress-report | Báo cáo tiến độ |
+| thesis/doc | Báo cáo định dạng Word |
+| thesis/pdf | Báo cáo định dạng PDF |
 
-## 6. Hướng dẫn cài đặt và sử dụng
+## 7. Hướng dẫn cài đặt và sử dụng
 
-### Yêu cầu môi trường
+Yêu cầu môi trường: Python 3.13.
 
-- Python 3.13.18.
-- Các thư viện trong file requirements.txt.
+Mở Terminal tại thư mục gốc của dự án.
 
-### Bước 1: Mở thư mục ứng dụng
-
-```bash
-cd UngDung_ChatLuongNuoc
+```powershell
+cd scr/UngDung_ChatLuongNuoc
 ```
 
-### Bước 2: Cài đặt thư viện
+Tạo môi trường ảo:
 
-```bash
-python -m pip install -r requirements.txt
+```powershell
+python -m venv .venv
 ```
 
-### Bước 3: Khởi chạy ứng dụng
+Cài đặt thư viện:
 
-```bash
-python app.py
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### Bước 4: Sử dụng ứng dụng
+Khởi chạy ứng dụng:
 
-- Mở đường dẫn được hiển thị trong Terminal.
-- Lựa chọn mô hình sử dụng 4 hoặc 8 đặc trưng.
-- Nhập các thông số chất lượng nước.
-- Thực hiện dự đoán và xem kết quả.
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
 
-## 7. Bộ dữ liệu
+Truy cập đường dẫn được hiển thị trong Terminal để sử dụng ứng dụng.
 
-Bộ dữ liệu gồm dữ liệu tổng hợp và dữ liệu chất lượng nước từ 5 quốc gia:
+Xem hướng dẫn chi tiết tại [setup](setup/README.md).
 
-- Canada.
-- Trung Quốc.
-- Anh.
-- Ireland.
-- Hoa Kỳ.
+## 8. Bộ dữ liệu
 
-Một số file dữ liệu có dung lượng lớn nên không được lưu trực tiếp trên GitHub.
+Bộ dữ liệu nghiên cứu được tổng hợp từ dữ liệu chất lượng nước của Canada, Trung Quốc, Anh, Ireland và Hoa Kỳ.
 
-Đường dẫn tải bộ dữ liệu đầy đủ: [Google Drive] https://drive.google.com/drive/folders/1ILf_B-SrFaL9Y6PIlMTTZ_OtxLwga0Yk?usp=drive_link
+Các tệp dữ liệu có dung lượng lớn được lưu trữ trên Google Drive.
 
-## 8. Kết quả thực nghiệm
+[Tải bộ dữ liệu đầy đủ](https://drive.google.com/drive/folders/1ILf_B-SrFaL9Y6PIlMTTZ_OtxLwga0Yk?usp=drive_link)
 
-Các kết quả đánh giá mô hình được lưu trong thư mục Results, bao gồm:
+## 9. Kết quả thực nghiệm
 
-- Kết quả phân loại.
-- Kết quả hồi quy.
-- Ma trận nhầm lẫn.
-- Độ quan trọng của đặc trưng.
-- So sánh các mô hình học máy.
-- Kết quả kiểm thử ứng dụng.
+| Bộ đặc trưng | Accuracy | F1-score Macro | MAE | RMSE | R² |
+|---|---:|---:|---:|---:|---:|
+| 8 đặc trưng | 99.820% | 0.995925 | 0.129561 | 0.352424 | 0.999586 |
+| 4 đặc trưng | 93.749% | 0.945138 | 0.627990 | 1.740280 | 0.989900 |
 
 ### Ma trận nhầm lẫn
 
-![Ma trận nhầm lẫn](Results/MaTran_NhamLan.png)
+![Ma trận nhầm lẫn](scr/Results/MaTran_NhamLan.png)
 
-### Kết quả dự đoán WQI
+### So sánh WQI thực tế và WQI dự đoán
 
-![So sánh WQI](Results/SoSanh_WQI.png)
+![So sánh WQI](scr/Results/SoSanh_WQI.png)
 
-## 9. Phạm vi sử dụng
+## 10. Báo cáo đồ án
 
-Ứng dụng được xây dựng phục vụ mục đích học tập và nghiên cứu. Kết quả dự đoán mang tính tham khảo, không thay thế kết quả kiểm định chất lượng nước thực tế.
+- [Báo cáo Word](thesis/doc/BaoCao_DoAnChuyenNganh_PhamTrungHoang.docx)
+- [Báo cáo PDF](thesis/pdf/BaoCao_DoAnChuyenNganh_PhamTrungHoang.pdf)
+- [Báo cáo tiến độ](progress-report/)
+
+## 11. Phạm vi sử dụng
+
+Ứng dụng phục vụ mục đích học tập và nghiên cứu. Kết quả dự đoán mang tính tham khảo, không thay thế kết quả kiểm định chất lượng nước thực tế.
